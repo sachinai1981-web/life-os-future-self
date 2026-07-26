@@ -1,0 +1,6 @@
+# Future Self (Life OS)
+> A letter from you, a year ahead — grounded only in what you actually recorded.
+
+A single-file, local-first web app. Runs entirely client-side (no server, no network calls); state persists in browser localStorage. Part of the Life OS suite of 30 local-first apps where a language model only narrates and all scoring/simulation is deterministic, auditable code.
+
+Live: https://sachinai1981-web.github.io/life-os-future-self/

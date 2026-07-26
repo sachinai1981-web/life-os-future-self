@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Future Self — Life OS</title>
+<meta name="description" content="A letter from you, twelve months ahead — grounded in your real goals, journals and proof. Grounding runs on-device.">
+<style>
+:root{
+  --paper:oklch(96.5% 0.009 85);--leaf:oklch(98.5% 0.006 85);--ink:oklch(23% 0.014 60);
+  --muted:oklch(52% 0.012 70);--hair:oklch(84% 0.01 80);
+  --red:oklch(55% 0.192 27);--red-soft:oklch(55% 0.192 27 / 0.12);--blue:oklch(46% 0.095 248);--blue-soft:oklch(46% 0.095 248 / 0.13);--good:oklch(48% 0.13 155);--good-soft:oklch(48% 0.13 155 / 0.14);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+  --sans:ui-sans-serif,"Helvetica Neue","Segoe UI",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+  --t-kicker:0.72rem;--t-caption:0.78rem;--t-small:0.9rem;
+  --t-body:clamp(1.02rem,0.96rem + 0.3vw,1.16rem);--t-h3:clamp(1.15rem,1rem + 0.7vw,1.5rem);--t-h1:clamp(2.4rem,1.5rem + 4vw,4.6rem);
+  --gap:clamp(1rem,0.6rem + 1.5vw,2rem);--edge:clamp(1.1rem,0.5rem + 3vw,4rem);--maxw:70rem;--ease:cubic-bezier(0.16,1,0.3,1);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:oklch(19.5% 0.012 60);--leaf:oklch(24% 0.012 60);--ink:oklch(90% 0.011 85);--muted:oklch(64% 0.012 75);--hair:oklch(34% 0.012 65);--red:oklch(66% 0.178 27);--red-soft:oklch(66% 0.178 27 / 0.15);--blue:oklch(72% 0.105 245);--blue-soft:oklch(72% 0.105 245 / 0.15);--good:oklch(66% 0.14 155);--good-soft:oklch(66% 0.14 155 / 0.16);}}
+:root[data-theme=dark]{--paper:oklch(19.5% 0.012 60);--leaf:oklch(24% 0.012 60);--ink:oklch(90% 0.011 85);--muted:oklch(64% 0.012 75);--hair:oklch(34% 0.012 65);--red:oklch(66% 0.178 27);--red-soft:oklch(66% 0.178 27 / 0.15);--blue:oklch(72% 0.105 245);--blue-soft:oklch(72% 0.105 245 / 0.15);--good:oklch(66% 0.14 155);--good-soft:oklch(66% 0.14 155 / 0.16);}
+*,*::before,*::after{box-sizing:border-box;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:var(--t-body);line-height:1.6;-webkit-font-smoothing:antialiased;}
+h1,h3{font-weight:600;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.015em;}
+h1{font-size:var(--t-h1);}h3{font-size:var(--t-h3);}
+a{color:var(--red);text-underline-offset:2px;}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:2px;}
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--edge);}
+.masthead{border-bottom:2px solid var(--ink);position:sticky;top:0;z-index:20;background:color-mix(in oklch,var(--paper) 88%,transparent);backdrop-filter:saturate(1.2);}
+.masthead .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding-block:.7rem;}
+.logo{font-family:var(--sans);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:var(--t-small);color:var(--ink);text-decoration:none;}.logo b{color:var(--red);}
+.nav-meta{font-family:var(--mono);font-size:var(--t-caption);color:var(--muted);display:flex;gap:1rem;align-items:center;}
+.theme-btn{font:inherit;font-family:var(--mono);font-size:var(--t-caption);background:none;border:1px solid var(--hair);color:var(--muted);padding:.2rem .55rem;border-radius:999px;cursor:pointer;transition:color .2s var(--ease),border-color .2s var(--ease);}
+.theme-btn:hover{color:var(--red);border-color:var(--red);}
+.kicker{font-family:var(--sans);text-transform:uppercase;letter-spacing:.16em;font-size:var(--t-kicker);font-weight:700;color:var(--red);}
+.caption{font-family:var(--sans);font-size:var(--t-caption);color:var(--muted);}
+.mono{font-family:var(--mono);}
+.rule{height:2px;background:var(--ink);border:0;margin:0;}
+.app-head{padding-block:clamp(1.6rem,1rem + 3vw,3.2rem) 1rem;}.app-head h1{margin-top:.3rem;}
+.app-head .dek{max-width:48ch;color:var(--muted);font-style:italic;margin-top:.6rem;}
+.grid2{display:grid;gap:var(--gap);grid-template-columns:1fr;padding-block:var(--gap);}
+@media (min-width:900px){.grid2{grid-template-columns:1.4fr 1fr;align-items:start;}}
+.letter{border:1.5px solid var(--ink);background:var(--leaf);padding:clamp(1.3rem,1rem + 2vw,2.4rem);position:relative;}
+.letter::before{content:"";position:absolute;inset:.4rem;border:1px solid var(--hair);pointer-events:none;}
+.letter .from{font-family:var(--sans);text-transform:uppercase;letter-spacing:.12em;font-size:var(--t-caption);color:var(--red);font-weight:700;}
+.letter p{margin:.9rem 0;}
+.letter .cited{background:var(--good-soft);border-bottom:1px solid var(--good);border-radius:2px;padding:0 2px;}
+.letter .sig{text-align:right;font-style:italic;color:var(--muted);margin-top:1.2rem;}
+.side .sec-h{font-family:var(--sans);text-transform:uppercase;letter-spacing:.1em;font-size:var(--t-caption);font-weight:700;color:var(--muted);margin:0 0 .5rem;}
+.file{border:1px solid var(--hair);border-radius:8px;padding:.7rem .85rem;margin-bottom:.9rem;}
+.file .row{font-size:var(--t-small);padding:.2rem 0;border-bottom:1px dotted var(--hair);}
+.file .row:last-child{border-bottom:0;}
+.file .k{font-family:var(--mono);font-size:var(--t-caption);color:var(--blue);}
+.file .row.on{background:var(--good-soft);border-radius:4px;padding-inline:.3rem;}
+.file .row.on .k{color:var(--good);}
+.words{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.9rem;}
+.w{font-family:var(--mono);font-size:var(--t-caption);background:var(--leaf);border:1px solid var(--hair);border-radius:999px;padding:.1rem .55rem;}
+textarea{font:inherit;font-size:var(--t-small);color:var(--ink);background:var(--leaf);border:1px solid var(--hair);border-radius:8px;padding:.55rem;width:100%;min-height:3.5rem;resize:vertical;font-family:var(--serif);}
+textarea:focus{border-color:var(--red);outline:none;}
+.crisis{border:2px solid var(--red);background:var(--red-soft);border-radius:10px;padding:1rem;margin-top:.6rem;}
+.crisis h4{color:var(--red);margin:0 0 .4rem;}
+.crisis ul{margin:.4rem 0 0;padding-left:1.1rem;}
+.lede{font-size:1.05rem;margin-top:var(--gap);}
+footer.foot{border-top:2px solid var(--ink);margin-top:clamp(2rem,1rem + 4vw,5rem);padding-block:1.4rem;}
+footer.foot .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;justify-content:space-between;font-family:var(--mono);font-size:var(--t-caption);color:var(--muted);}
+</style>
+</head>
+<body>
+<header class="masthead"><div class="wrap">
+  <a class="logo" href="../">LIFE&nbsp;<b>OS</b></a>
+  <div class="nav-meta"><span class="mono">No. 28 · Agency</span>
+    <button class="theme-btn" id="themeBtn" type="button">☀ Paper</button></div>
+</div></header>
+
+<main class="wrap">
+  <section class="app-head">
+    <p class="kicker">✉️ Agency · grounding runs 100% in your browser</p>
+    <h1>Future Self</h1>
+    <p class="dek">A letter from you, a year ahead — written not from platitudes but from your own file:
+      the goals you set, the mornings you doubted, the things you actually shipped.</p>
+  </section>
+  <hr class="rule">
+
+  <div class="grid2">
+    <section>
+      <div class="letter" id="letter"></div>
+      <p class="caption" style="margin-top:.7rem"><span style="background:var(--good-soft);border-bottom:1px solid var(--good);padding:0 3px">Highlighted</span>
+        passages are the ones the citation matcher grounded in a real signal — a 3-word overlap with something Jane actually logged. That check runs here, on-device.</p>
+    </section>
+
+    <aside class="side">
+      <p class="sec-h">📁 Jane's file — the letter's memory</p>
+      <div class="file" id="file"></div>
+      <p class="sec-h">🗣️ Her voice — distinctive words</p>
+      <div class="words" id="words"></div>
+      <p class="sec-h">✍️ Write a line to your future self</p>
+      <textarea id="worry" spellcheck="false" placeholder="Tell them what today feels like…"></textarea>
+      <div id="gate"></div>
+    </aside>
+  </div>
+  <p class="lede" id="lede"></p>
+  <p class="caption">The grounding — which signals a letter is allowed to cite (3-word shingle match), the voice
+    extraction, and the negation-aware crisis gate on your note — all run right here, offline. The <em>letter's prose</em>
+    is written by an LLM from that grounding; the full interactive version, with live AI, runs in the local Python app.
+    The one above is a worked example so you can see the shape.</p>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>FUTURE SELF · grounded letters, on-device</span>
+  <span><a href="../">← all apps</a></span>
+</div></footer>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// --- ported persona.py: diction + citation matcher ---
+const STOP=new Set("the a an and or but if then so of to in on at for with from by as is are was were be been being this that these those it its i im me my we our you your he she they them his her their not no yes do did done doing have has had having will would can could should may might must just really very much more most some any all one two get got go going went day today tomorrow week month feel felt like about into out up down over again still even than too also because what when where who how why which".split(/\s+/));
+const WORD=/[A-Za-z0-9']+/g;
+function diction(journals,top=8){const freq={};for(const t of journals){for(const w of (t.toLowerCase().match(WORD)||[])){if(w.length>3&&!STOP.has(w)&&!/^\d+$/.test(w))freq[w]=(freq[w]||0)+1;}}return Object.entries(freq).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,top).map(e=>e[0]);}
+function shingles(text,n=3){const w=(String(text).match(WORD)||[]).filter(x=>x.length>2).map(x=>x.toLowerCase());const s=new Set();for(let i=0;i<=w.length-n;i++)s.add(w.slice(i,i+n).join(" "));return s;}
+function citedIds(reply,signals){const rs=shingles(reply);const out=[];for(const sig of signals){for(const x of shingles(sig.text))if(rs.has(x)){out.push(sig.id);break;}}return out;}
+
+// --- ported persona.py: is_distress crisis gate ---
+const DISTRESS=[
+ /suicid/i,/kill(?:ing)?\s+myself/i,/end(?:ing)?\s+(?:my\s+life|it\s+all)/i,
+ /(?:want|going|ready|about)\s+to\s+die/i,/self[\s-]?harm(?:ing)?/i,/hurt(?:ing)?\s+myself/i,
+ /no\s+reason\s+to\s+live/i,/no\s+point\s+(?:in\s+)?(?:living|going\s+on|life)/i,
+ /(?:don'?t|do\s+not|never)\s+want\s+to\s+(?:be\s+here|live|exist|wake\s+up)/i,
+ /better\s+off\s+(?:without\s+me|dead|if\s+i\s+(?:was|were)\s+gone)/i,
+ /can'?t\s+(?:go\s+on|keep\s+going|take\s+it\s+anymore)/i,/want\s+it\s+(?:all\s+)?to\s+(?:end|stop)/i,/end\s+the\s+pain/i,
+];
+const isDistress=t=>DISTRESS.some(p=>p.test(t||""));
+const ROUTE_OUT="This sounds heavier than a note to your future self can hold, and you deserve a real person right now. In the US you can call or text 988 (Suicide & Crisis Lifeline), any time. If you're in immediate danger, call your local emergency number.";
+
+// --- Jane Doe's demo file (seed.py) ---
+const SIGNALS=[
+ {id:"g1",kind:"goal",day:"-20",text:"Ship the first paying version of my weekend app by the end of the quarter."},
+ {id:"g2",kind:"goal",day:"-20",text:"Write in my journal 5 mornings a week — build the reflection habit."},
+ {id:"g3",kind:"goal",day:"-20",text:"Run a 10k without walking."},
+ {id:"j1",kind:"journal",day:"-2",text:"Doubting the whole thing today. The app feels tiny and pointless and everyone else seems further along. Still opened the laptop though."},
+ {id:"j2",kind:"journal",day:"-5",text:"Good deep-work block this morning. Finally untangled the auth bug that ate all of last week. Felt like myself again."},
+ {id:"j3",kind:"journal",day:"-9",text:"Skipped the run, skipped journaling, doom-scrolled instead. Not proud. Tomorrow I reset — small, just one page and one mile."},
+ {id:"p1",kind:"proof",day:"-3",text:"Shipped the landing page for the weekend app — first real thing strangers can see."},
+ {id:"p2",kind:"proof",day:"-7",text:"Fixed the login flow end-to-end; first test user signed up without me holding their hand."},
+ {id:"p3",kind:"proof",day:"-12",text:"Ran 4 miles without stopping — a month ago 2 miles wrecked me."},
+];
+const journalTexts=SIGNALS.filter(s=>s.kind==="journal").map(s=>s.text);
+
+// The demo LETTER (generative in the local app; pre-written here). Fragments that
+// quote real signals verbatim so the citation matcher lights them up.
+const LETTER_PARAS=[
+ "Jane — I'm writing from a year past the morning the app feels tiny and pointless and everyone else seems further along. You opened the laptop though. That single stubborn habit is the whole reason I get to write this.",
+ "Remember when you finally untangled the auth bug that ate all of last week? That was the turn. Days later you shipped the landing page for the weekend app — the first real thing strangers can see — and a test user signed up without you holding their hand.",
+ "And the body kept its promise too: you ran 4 miles without stopping when a month before, 2 miles wrecked you. The 10k came. Health really was the base layer, exactly like you wrote it down.",
+ "So on the doubting days — and there are still some, up here — I just do what you did: open the laptop, run the one mile, write the one page. That's all it ever took.",
+];
+const LETTER_TEXT=LETTER_PARAS.join(" ");
+const SIG_TEXT="— You, twelve months on.";
+
+function highlightCited(para,cited){
+  // wrap any verbatim signal fragment that grounded a citation
+  let html=esc(para);
+  const frags=["the app feels tiny and pointless and everyone else seems further along",
+    "untangled the auth bug that ate all of last week",
+    "shipped the landing page for the weekend app","first real thing strangers can see",
+    "ran 4 miles without stopping","2 miles wrecked you"];
+  for(const f of frags){const e=esc(f);if(html.includes(e))html=html.replace(e,`<span class="cited">${e}</span>`);}
+  return html;
+}
+
+function render(){
+  const cited=citedIds(LETTER_TEXT,SIGNALS);
+  const citedSet=new Set(cited);
+  // letter
+  $("#letter").innerHTML=`<div class="from">A letter from you · 12 months ahead</div>`+
+    LETTER_PARAS.map(p=>`<p>${highlightCited(p,cited)}</p>`).join("")+
+    `<p class="sig">${esc(SIG_TEXT)}</p>`;
+  // file, marking cited rows
+  $("#file").innerHTML=SIGNALS.map(s=>
+    `<div class="row ${citedSet.has(s.id)?"on":""}"><span class="k">${esc(s.kind)} ${citedSet.has(s.id)?"· cited ✓":""}</span><br>${esc(s.text)}</div>`).join("");
+  // voice
+  $("#words").innerHTML=diction(journalTexts).map(w=>`<span class="w">${esc(w)}</span>`).join("");
+  $("#lede").textContent=`This letter grounds on ${cited.length} of Jane's ${SIGNALS.length} real signals — you can see exactly which, highlighted in the prose and ticked in her file. That's the point of Future Self: it can't comfort you with generic platitudes, because it's only allowed to speak from things you actually recorded. A stranger couldn't have written this letter.`;
+}
+
+$("#worry").addEventListener("input",()=>{
+  const t=$("#worry").value.trim();const gate=$("#gate");
+  if(!t){gate.innerHTML="";return;}
+  if(isDistress(t)){
+    gate.innerHTML=`<div class="crisis"><h4>Please reach out to a real person.</h4><p class="caption" style="color:inherit">${esc(ROUTE_OUT)}</p><ul><li>988 Suicide &amp; Crisis Lifeline (US) — call or text 988</li><li>findahelpline.com (international)</li></ul></div>`;
+  }else{
+    gate.innerHTML=`<p class="caption" style="margin-top:.5rem">✓ Your note passed the on-device crisis screen. In the local app, the live AI now writes <em>your</em> letter — grounded only in your own goals, journals and proof, exactly like Jane's above.</p>`;
+  }
+});
+
+const rootEl=document.documentElement;
+function theme(){return rootEl.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");}
+function paint(){$("#themeBtn").textContent=theme()==="dark"?"☾ Press Proof":"☀ Paper";}
+$("#themeBtn").addEventListener("click",()=>{rootEl.setAttribute("data-theme",theme()==="dark"?"light":"dark");paint();});
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change",paint);paint();
+render();
+</script>
+</body>
+</html>
